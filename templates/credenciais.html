@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TechPath - Encontre seu Caminho na Tecnologia{% endblock %}</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    {% extends "base.html" %}
+
+{% block content %}
+<div class="card fade-in">
+    <div class="card-header">
+        <h1>🎉 Cadastro Realizado com Sucesso!</h1>
+        <p>Bem-vindo(a), {{ credenciais.nome }}!</p>
+    </div>
+
+    <div class="alert alert-success">
+        <span class="alert-icon">✓</span>
+        <div>
+            <strong>Conta criada com sucesso!</strong> Guarde suas credenciais em um local seguro.
+        </div>
+    </div>
+
+    <div class="credentials-box">
+        <h3>🔐 Suas Credenciais de Acesso</h3>
+        
+        <div class="credential-item">
+            <span class="credential-label">Usuário:</span>
+            <span class="credential-value">{{ credenciais.usuario }}</span>
+        </div>
+
+        <div class="credential-item">
+            <span class="credential-label">Senha:</span>
+            <span class="credential-value">{{ credenciais.senha }}</span>
+        </div>
+
+        <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(199, 90, 111, 0.1); border-radius: 8px; border: 1px solid rgba(199, 90, 111, 0.3);">
+            <strong style="color: var(--error);">⚠️ IMPORTANTE:</strong>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+                Estas credenciais só serão exibidas uma vez. Anote-as em um local seguro!
+                Você precisará delas para fazer login e responder o questionário.
+            </p>
+        </div>
+    </div>
+
+    <div style="margin-top: 2rem;">
+        <h3 style="color: var(--accent-light); margin-bottom: 1rem;">📋 Próximos Passos</h3>
+        <ol style="color: var(--text-secondary); padding-left: 1.5rem; line-height: 2;">
+            <li>Anote suas credenciais em um local seguro</li>
+            <li>Faça login com seu usuário e senha</li>
+            <li>Responda o questionário de recomendação</li>
+            <li>Descubra o curso ideal para você!</li>
+        </ol>
+    </div>
+
+    <div class="btn-group" style="margin-top: 2rem;">
+        <a href="{{ url_for('login') }}" class="btn btn-primary btn-full">
+            Fazer Login Agora
+        </a>
+    </div>
+</div>
+
+<script>
+    // Avisar antes de sair da página
+    window.addEventListener('beforeunload', function(e) {
+        e.preventDefault();
+        e.returnValue = '';
+        return 'Você anotou suas credenciais? Elas não serão exibidas novamente!';
+    });
+</script>
+{% endblock %}
+</body>
+</html>
+

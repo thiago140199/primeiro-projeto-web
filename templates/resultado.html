@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TechPath - Encontre seu Caminho na Tecnologia{% endblock %}</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+   
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card fade-in" style="max-width: 900px;">
+    <div class="card-header">
+        <h1>🎯 Seu Curso Recomendado!</h1>
+        <p>Parabéns, {{ nome }}! Encontramos o curso perfeito para você</p>
+    </div>
+
+    <div class="alert alert-success">
+        <span class="alert-icon">✨</span>
+        <div>
+            <strong>Recomendação Personalizada!</strong> Baseado em suas respostas, este é o curso ideal para seu perfil.
+        </div>
+    </div>
+
+    <div style="background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-medium) 100%); padding: 2rem; border-radius: 12px; margin: 2rem 0; border: 2px solid var(--accent-blue);">
+        <!-- Badge do nível -->
+        <div style="margin-bottom: 1rem;">
+            {% if curso['nivel'] == 'basico' %}
+                <span class="course-badge badge-basico" style="font-size: 0.9rem;">📚 Nível Básico</span>
+            {% elif curso['nivel'] == 'intermediario' %}
+                <span class="course-badge badge-intermediario" style="font-size: 0.9rem;">🎯 Nível Intermediário</span>
+            {% else %}
+                <span class="course-badge badge-avancado" style="font-size: 0.9rem;">🏆 Nível Avançado</span>
+            {% endif %}
+            
+            {% if curso['area'] == 'software' %}
+                <span class="course-badge" style="background: rgba(107, 143, 201, 0.2); color: var(--accent-light); font-size: 0.9rem;">💻 Software</span>
+            {% else %}
+                <span class="course-badge" style="background: rgba(90, 159, 126, 0.2); color: var(--success); font-size: 0.9rem;">🔧 Hardware</span>
+            {% endif %}
+        </div>
+
+        <!-- Nome do curso -->
+        <h2 style="color: var(--text-primary); font-size: 2rem; margin-bottom: 1rem;">
+            {{ curso['nome'] }}
+        </h2>
+
+        <!-- Descrição -->
+        <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.5rem;">
+            {{ curso['descricao'] }}
+        </p>
+
+        <!-- Informações adicionais -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+            <div style="background: rgba(0, 0, 0, 0.2); padding: 1rem; border-radius: 8px;">
+                <div style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.3rem;">⏱️ Duração</div>
+                <div style="color: var(--text-primary); font-weight: 600; font-size: 1.1rem;">{{ curso['duracao'] }}</div>
+            </div>
+
+            <div style="background: rgba(0, 0, 0, 0.2); padding: 1rem; border-radius: 8px;">
+                <div style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.3rem;">📋 Pré-requisitos</div>
+                <div style="color: var(--text-primary); font-weight: 600; font-size: 1.1rem;">{{ curso['pre_requisitos'] }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- O que você vai aprender -->
+    <div style="margin: 2rem 0;">
+        <h3 style="color: var(--accent-light); margin-bottom: 1rem;">📖 O que você vai aprender</h3>
+        
+        {% if curso['nivel'] == 'basico' %}
+            <ul style="color: var(--text-secondary); line-height: 2; padding-left: 1.5rem;">
+                <li>Fundamentos essenciais da área</li>
+                <li>Conceitos básicos e terminologia</li>
+                <li>Práticas iniciais com ferramentas</li>
+                <li>Desenvolvimento de primeiros projetos</li>
+                <li>Base sólida para próximos níveis</li>
+            </ul>
+        {% elif curso['nivel'] == 'intermediario' %}
+            <ul style="color: var(--text-secondary); line-height: 2; padding-left: 1.5rem;">
+                <li>Aprofundamento em técnicas avançadas</li>
+                <li>Trabalho com ferramentas profissionais</li>
+                <li>Desenvolvimento de projetos complexos</li>
+                <li>Boas práticas e metodologias</li>
+                <li>Preparação para mercado de trabalho</li>
+            </ul>
+        {% else %}
+            <ul style="color: var(--text-secondary); line-height: 2; padding-left: 1.5rem;">
+                <li>Técnicas e tecnologias de ponta</li>
+                <li>Arquiteturas e soluções escaláveis</li>
+                <li>Projetos de nível profissional</li>
+                <li>Preparação para certificações</li>
+                <li>Expertise em área específica</li>
+            </ul>
+        {% endif %}
+    </div>
+
+    <!-- Próximos passos -->
+    <div style="background: rgba(74, 111, 165, 0.1); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color); margin: 2rem 0;">
+        <h3 style="color: var(--accent-light); margin-bottom: 1rem;">🚀 Próximos Passos</h3>
+        <ol style="color: var(--text-secondary); line-height: 2; padding-left: 1.5rem;">
+            <li>Entre em contato conosco para mais informações sobre matrícula</li>
+            <li>Prepare-se revisando os pré-requisitos necessários</li>
+            <li>Organize seu tempo conforme a duração do curso</li>
+            <li>Comece sua jornada de aprendizado!</li>
+        </ol>
+    </div>
+
+    <!-- Botões de ação -->
+    <div class="btn-group" style="margin-top: 2rem;">
+        <a href="{{ url_for('listar_cursos') }}" class="btn btn-secondary">
+            Ver Todos os Cursos
+        </a>
+        <a href="{{ url_for('questionario') }}" class="btn btn-primary">
+            Refazer Questionário
+        </a>
+    </div>
+
+    <!-- Informação adicional -->
+    <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            💡 Dica: Você pode visualizar todos os cursos disponíveis e explorar outras opções
+        </p>
+    </div>
+</div>
+
+<!-- Animação de confete (opcional) -->
+<script>
+    // Adicionar confete ou celebração visual
+    function celebrate() {
+        // Animação simples de celebração
+        const card = document.querySelector('.card');
+        card.style.animation = 'fadeIn 0.8s ease-out';
+    }
+    
+    celebrate();
+</script>
+{% endblock %}
+ 
+</body>
+</html>

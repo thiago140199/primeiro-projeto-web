@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TechPath - Encontre seu Caminho na Tecnologia{% endblock %}</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    {% extends "base.html" %}
+
+
+{% block content %}
+<div class="hero fade-in">
+    <h1>📚 Catálogo de Cursos</h1>
+    <p>Explore todos os cursos disponíveis em Software e Hardware</p>
+</div>
+
+<!-- Filtros -->
+<div class="card" style="max-width: 100%; margin-bottom: 2rem;">
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+        <button class="btn btn-secondary filter-btn active" data-filter="todos">
+            Todos os Cursos
+        </button>
+        <button class="btn btn-secondary filter-btn" data-filter="software">
+            💻 Software
+        </button>
+        <button class="btn btn-secondary filter-btn" data-filter="hardware">
+            🔧 Hardware
+        </button>
+        <button class="btn btn-secondary filter-btn" data-filter="basico">
+            📚 Básico
+        </button>
+        <button class="btn btn-secondary filter-btn" data-filter="intermediario">
+            🎯 Intermediário
+        </button>
+        <button class="btn btn-secondary filter-btn" data-filter="avancado">
+            🏆 Avançado
+        </button>
+    </div>
+</div>
+
+<!-- Grid de cursos -->
+<div class="courses-grid" id="coursesGrid">
+    {% for curso in cursos %}
+    <div class="course-card fade-in" data-area="{{ curso['area'] }}" data-nivel="{{ curso['nivel'] }}">
+        <!-- Badges -->
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+            {% if curso['nivel'] == 'basico' %}
+                <span class="course-badge badge-basico">📚 Básico</span>
+            {% elif curso['nivel'] == 'intermediario' %}
+                <span class="course-badge badge-intermediario">🎯 Intermediário</span>
+            {% else %}
+                <span class="course-badge badge-avancado">🏆 Avançado</span>
+            {% endif %}
+            
+            {% if curso['area'] == 'software' %}
+                <span class="course-badge" style="background: rgba(107, 143, 201, 0.2); color: var(--accent-light);">💻 Software</span>
+            {% else %}
+                <span class="course-badge" style="background: rgba(90, 159, 126, 0.2); color: var(--success);">🔧 Hardware</span>
+            {% endif %}
+        </div>
+
+        <!-- Conteúdo -->
+        <h3>{{ curso['nome'] }}</h3>
+        <p>{{ curso['descricao'] }}</p>
+
+        <!-- Meta informações -->
+        <div class="course-meta" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+            <span>⏱️ {{ curso['duracao'] }}</span>
+        </div>
+
+        <div style="margin-top: 0.8rem; color: var(--text-muted); font-size: 0.85rem;">
+            <strong>Pré-requisitos:</strong> {{ curso['pre_requisitos'] }}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Mensagem quando não há cursos -->
+<div id="noCourses" style="display: none; text-align: center; padding: 3rem; color: var(--text-muted);">
+    <div style="font-size: 3rem; margin-bottom: 1rem;">🔍</div>
+    <h3>Nenhum curso encontrado</h3>
+    <p>Tente selecionar outro filtro</p>
+</div>
+
+<!-- CTA final -->
+<div style="text-align: center; margin: 4rem 0;">
+    <div class="card" style="max-width: 700px;">
+        <h2 style="color: var(--text-primary); margin-bottom: 1rem;">Ainda não sabe qual curso escolher?</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+            Faça nosso questionário e receba uma recomendação personalizada baseada no seu perfil!
+        </p>
+        {% if session.usuario_id %}
+            <a href="{{ url_for('questionario') }}" class="btn btn-primary">
+                🎯 Fazer Questionário
+            </a>
+        {% else %}
+            <a href="{{ url_for('cadastro') }}" class="btn btn-primary">
+                Cadastre-se e Faça o Questionário
+            </a>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const courseCards = document.querySelectorAll('.course-card');
+    const coursesGrid = document.getElementById('coursesGrid');
+    const noCourses = document.getElementById('noCourses');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Remove active de todos
+            filterBtns.forEach(b => b.classList.remove('active'));
+            // Adiciona active ao clicado
+            this.classList.add('active');
+
+            const filter = this.dataset.filter;
+            let visibleCount = 0;
+
+            courseCards.forEach(card => {
+                const area = card.dataset.area;
+                const nivel = card.dataset.nivel;
+
+                if (filter === 'todos') {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else if (filter === area || filter === nivel) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Mostra mensagem se nenhum curso encontrado
+            if (visibleCount === 0) {
+                coursesGrid.style.display = 'none';
+                noCourses.style.display = 'block';
+            } else {
+                coursesGrid.style.display = 'grid';
+                noCourses.style.display = 'none';
+            }
+        });
+    });
+
+    // Estilo do botão active
+    const style = document.createElement('style');
+    style.textContent = `
+        .filter-btn.active {
+            background: var(--accent-blue) !important;
+            color: white !important;
+            border-color: var(--accent-blue) !important;
+        }
+    `;
+    document.head.appendChild(style);
+</script>
+{% endblock %}
+
+</body>
+</html>
+

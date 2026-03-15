@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TechPath - Encontre seu Caminho na Tecnologia{% endblock %}</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    
+{% block content %}
+<div class="hero fade-in">
+    <h1>🚀 Descubra seu Caminho na Tecnologia</h1>
+    <p>
+        Sistema inteligente de recomendação de cursos. Responda algumas perguntas e 
+        encontre o curso perfeito para você, do básico ao avançado, em Software ou Hardware.
+    </p>
+    <div class="btn-group" style="justify-content: center;">
+        <a href="{{ url_for('cadastro') }}" class="btn btn-secondary">Começar Agora</a>
+        <a href="{{ url_for('listar_cursos') }}" class="btn btn-secondary">Ver Cursos</a>
+        <a href="{{ url_for('login') }}" class="btn btn-secondary">login</a>
+    </div>
+</div>
+
+<div class="courses-grid fade-in">
+    <div class="course-card">
+        <div class="course-badge badge-basico">📚 Básico</div>
+        <h3>Cursos Introdutórios</h3>
+        <p>Para quem está começando na área de tecnologia. Aprenda os fundamentos essenciais.</p>
+        <div class="course-meta">
+            <span>⏱️ 3-5 meses</span>
+            <span>👥 Iniciantes</span>
+        </div>
+    </div>
+
+    <div class="course-card">
+        <div class="course-badge badge-intermediario">🎯 Intermediário</div>
+        <h3>Aprofundamento Técnico</h3>
+        <p>Desenvolva habilidades avançadas e especialize-se em áreas específicas da tecnologia.</p>
+        <div class="course-meta">
+            <span>⏱️ 5-8 meses</span>
+            <span>👥 Com base</span>
+        </div>
+    </div>
+
+    <div class="course-card">
+        <div class="course-badge badge-avancado">🏆 Avançado</div>
+        <h3>Expertise Profissional</h3>
+        <p>Torne-se um especialista. Certificações, projetos complexos e tecnologias de ponta.</p>
+        <div class="course-meta">
+            <span>⏱️ 8-12 meses</span>
+            <span>👥 Experientes</span>
+        </div>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 4rem;">
+    <div class="card-header">
+        <h2>Como Funciona?</h2>
+        <p>Processo simples em 3 etapas</p>
+    </div>
+    
+    <div style="display: grid; gap: 2rem; margin-top: 2rem;">
+        <div style="display: flex; gap: 1.5rem; align-items: start;">
+            <div style="font-size: 2.5rem; flex-shrink: 0;">1️⃣</div>
+            <div>
+                <h3 style="color: var(--accent-light); margin-bottom: 0.5rem;">Cadastre-se</h3>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                    Crie sua conta informando seus dados básicos. Apenas maiores de 15 anos podem se cadastrar.
+                </p>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 1.5rem; align-items: start;">
+            <div style="font-size: 2.5rem; flex-shrink: 0;">2️⃣</div>
+            <div>
+                <h3 style="color: var(--accent-light); margin-bottom: 0.5rem;">Responda o Questionário</h3>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                    Conte-nos sobre seus interesses, experiência e objetivos na área de tecnologia.
+                </p>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 1.5rem; align-items: start;">
+            <div style="font-size: 2.5rem; flex-shrink: 0;">3️⃣</div>
+            <div>
+                <h3 style="color: var(--accent-light); margin-bottom: 0.5rem;">Receba sua Recomendação</h3>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                    Nosso sistema analisa suas respostas e recomenda o curso ideal para você.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="text-align: center; margin: 4rem 0;">
+    <h2 style="color: var(--text-primary); margin-bottom: 1rem;">Pronto para começar?</h2>
+    <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+        Junte-se a centenas de alunos que já encontraram seu caminho na tecnologia.
+    </p>
+    <a href="{{ url_for('cadastro') }}" class="btn btn-primary">Criar Conta Gratuita</a>
+</div>
+{% endblock %}
+
+</body>
+</html>

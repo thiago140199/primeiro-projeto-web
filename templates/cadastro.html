@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TechPath - Encontre seu Caminho na Tecnologia{% endblock %}</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+{% block content %}
+<div class="card fade-in">
+    <div class="card-header">
+        <h1>📝 Criar Conta</h1>
+        <p>Preencha seus dados para começar sua jornada</p>
+    </div>
+
+    {% if mensagem_menor %}
+        <!-- ADICIONE ISSO AQUI PARA VER O ERRO -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}" style="background-color: #ff4444; color: white; padding: 10px; border-radius: 5px; margin-bottom: 20px;">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+                <strong>Idade Mínima Necessária:</strong><br>
+                {{ mensagem_menor }}
+                <br><br>
+                <strong>Recomendação:</strong> Curso de Informática Básica para Iniciantes
+                <br>
+                <em>Este curso é perfeito para desenvolver suas habilidades básicas em tecnologia!</em>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 1.5rem;">
+            <a href="{{ url_for('cadastro') }}" class="btn btn-secondary">Tentar Novamente</a>
+        </div>
+    {% else %}
+        <form method="POST" action="{{ url_for('cadastro') }}">
+            <div class="form-group">
+                <label for="nome">Nome Completo *</label>
+                <input 
+                    type="text" 
+                    id="nome" 
+                    name="nome" 
+                    placeholder="Digite seu nome completo" 
+                    required
+                    minlength="3"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">E-mail *</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    placeholder="seu@email.com" 
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="data_nascimento">Data de Nascimento *</label>
+                <input 
+                    type="date" 
+                    id="data_nascimento" 
+                    name="data_nascimento" 
+                    required
+                    max="{{ (now.year - 15) ~ '-' ~ '%02d'|format(now.month) ~ '-' ~ '%02d'|format(now.day) }}"
+                >
+                <small style="color: var(--text-muted); font-size: 0.85rem; display: block; margin-top: 0.3rem;">
+                    É necessário ter pelo menos 15 anos para se cadastrar
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label for="telefone">Telefone *</label>
+                <input 
+                    type="tel" 
+                    id="telefone" 
+                    name="telefone" 
+                    placeholder="(00) 00000-0000" 
+                    required
+                >
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+                Criar Conta
+            </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                Já tem uma conta? 
+                <a href="{{ url_for('login') }}" style="color: var(--accent-light); text-decoration: none; font-weight: 600;">
+                    Faça login
+                </a>
+            </p>
+        </div>
+    {% endif %}
+</div>
+
+<script>
+    // Formatar telefone automaticamente
+    document.getElementById('telefone').addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.length > 11) value = value.substr(0, 11);
+        
+        if (value.length > 6) {
+            value = `(${value.substr(0, 2)}) ${value.substr(2, 5)}-${value.substr(7)}`;
+        } else if (value.length > 2) {
+            value = `(${value.substr(0, 2)}) ${value.substr(2)}`;
+        } else if (value.length > 0) {
+            value = `(${value}`;
+        }
+        
+        e.target.value = value;
+    });
+</script>
+{% endblock %}
+</body>
+</html>

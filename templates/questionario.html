@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TechPath - Encontre seu Caminho na Tecnologia{% endblock %}</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    
+{% extends "base.html" %}
+
+
+{% block content %}
+<div class="card fade-in" style="max-width: 800px;">
+    <div class="card-header">
+        <h1>📊 Questionário de Recomendação</h1>
+        <p>Olá, {{ nome }}! Responda as perguntas para encontrar o curso ideal</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('questionario') }}" id="questionarioForm">
+        <!-- Questão 1: Área de Interesse -->
+        <div class="form-group">
+            <label>1. Qual área da tecnologia mais te interessa?</label>
+            <div class="radio-group">
+                <label class="radio-option">
+                    <input type="radio" name="interesse_area" value="software" required>
+                    <div>
+                        <strong>💻 Software (Programação)</strong>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0.3rem 0 0 0;">
+                            Desenvolvimento de aplicativos, sites, sistemas, inteligência artificial
+                        </p>
+                    </div>
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="interesse_area" value="hardware" required>
+                    <div>
+                        <strong>🔧 Hardware (Equipamentos)</strong>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0.3rem 0 0 0;">
+                            Montagem, manutenção, redes, eletrônica, infraestrutura
+                        </p>
+                    </div>
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="interesse_area" value="ambos" required>
+                    <div>
+                        <strong>🎯 Ambas as Áreas</strong>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0.3rem 0 0 0;">
+                            Tenho interesse em software e hardware
+                        </p>
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <!-- Questão 2: Nível de Experiência -->
+        <div class="form-group" style="margin-top: 2rem;">
+            <label>2. Qual seu nível de experiência atual em tecnologia?</label>
+            <div class="radio-group">
+                <label class="radio-option">
+                    <input type="radio" name="experiencia_nivel" value="nenhuma" required>
+                    <div>
+                        <strong>🌱 Nenhuma Experiência</strong>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0.3rem 0 0 0;">
+                            Estou começando do zero, nunca estudei tecnologia
+                        </p>
+                    </div>
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="experiencia_nivel" value="basica" required>
+                    <div>
+                        <strong>📚 Conhecimento Básico</strong>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0.3rem 0 0 0;">
+                            Sei usar computador, navegar na internet, conceitos básicos
+                        </p>
+                    </div>
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="experiencia_nivel" value="intermediaria" required>
+                    <div>
+                        <strong>💡 Conhecimento Intermediário</strong>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0.3rem 0 0 0;">
+                            Já estudei ou trabalho com tecnologia, tenho base sólida
+                        </p>
+                    </div>
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="experiencia_nivel" value="avancada" required>
+                    <div>
+                        <strong>🚀 Conhecimento Avançado</strong>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0.3rem 0 0 0;">
+                            Sou profissional da área, quero me especializar ainda mais
+                        </p>
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <!-- Questão 3: Objetivo Principal -->
+        <div class="form-group" style="margin-top: 2rem;">
+            <label>3. Qual seu principal objetivo?</label>
+            <div class="radio-group">
+                <label class="radio-option">
+                    <input type="radio" name="objetivo" value="aprender_programar" required>
+                    <div>
+                        <strong>💻 Aprender a Programar</strong>
+                    </div>
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="objetivo" value="desenvolvimento_web" required>
+                    <div>
+                        <strong>🌐 Criar Sites e Aplicações Web</strong>
+                    </div>
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="objetivo" value="manutencao_hardware" required>
+                    <div>
+                        <strong>🔧 Trabalhar com Manutenção e Suporte</strong>
+                    </div>
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="objetivo" value="redes_infraestrutura" required>
+                    <div>
+                        <strong>🌐 Administrar Redes e Infraestrutura</strong>
+                    </div>
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="objetivo" value="especializacao_avancada" required>
+                    <div>
+                        <strong>🎓 Me Especializar em Área Avançada (IA, Cloud, etc)</strong>
+                    </div>
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="objetivo" value="mudanca_carreira" required>
+                    <div>
+                        <strong>🔄 Mudar de Carreira para TI</strong>
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <!-- Questão 4: Disponibilidade -->
+        <div class="form-group" style="margin-top: 2rem;">
+            <label>4. Qual sua disponibilidade de tempo para estudar?</label>
+            <div class="radio-group">
+                <label class="radio-option">
+                    <input type="radio" name="disponibilidade" value="tempo_integral" required>
+                    <div>
+                        <strong>⏰ Tempo Integral</strong>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0.3rem 0 0 0;">
+                            Posso dedicar 6-8 horas por dia
+                        </p>
+                    </div>
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="disponibilidade" value="meio_periodo" required>
+                    <div>
+                        <strong>🕐 Meio Período</strong>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0.3rem 0 0 0;">
+                            Posso dedicar 3-4 horas por dia
+                        </p>
+                    </div>
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="disponibilidade" value="algumas_horas" required>
+                    <div>
+                        <strong>⏱️ Algumas Horas</strong>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0.3rem 0 0 0;">
+                            Posso dedicar 1-2 horas por dia
+                        </p>
+                    </div>
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="disponibilidade" value="fins_de_semana" required>
+                    <div>
+                        <strong>📅 Fins de Semana</strong>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0.3rem 0 0 0;">
+                            Só posso estudar aos sábados e domingos
+                        </p>
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <!-- Questão 5: Conhecimento Prévio (opcional) -->
+        <div class="form-group" style="margin-top: 2rem;">
+            <label>5. Você já tem algum conhecimento específico? (Opcional)</label>
+            <textarea 
+                name="conhecimento_previo" 
+                rows="4" 
+                placeholder="Ex: Já sei HTML/CSS, já trabalhei com manutenção de computadores, já fiz curso de Python, etc."
+                style="resize: vertical;"
+            ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" style="margin-top: 2rem;">
+            🎯 Receber Recomendação
+        </button>
+    </form>
+</div>
+
+<script>
+    // Adicionar classe 'selected' às opções selecionadas
+    document.querySelectorAll('.radio-option').forEach(option => {
+        option.addEventListener('click', function() {
+            // Remove 'selected' de todas as opções do mesmo grupo
+            const name = this.querySelector('input').name;
+            document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+                input.closest('.radio-option').classList.remove('selected');
+            });
+            // Adiciona 'selected' à opção clicada
+            this.classList.add('selected');
+        });
+    });
+</script>
+{% endblock %}
+</body>
+</html>
+
